@@ -1,0 +1,54 @@
+---
+---
+
+/*
+ * This file controls what is imported from /_sass
+ *
+ * Note that the files are processed in the order they are imported, so they are partly
+   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
+ */
+
+@import
+    "vendor/breakpoint/breakpoint",
+
+    "themes",
+    "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
+    "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
+
+    "include/mixins",
+    "vendor/susy/susy",
+
+    "layout/reset",
+    "layout/base",
+
+    "include/utilities",
+    "layout/tables",
+    "layout/buttons",
+    "layout/notices",
+    "layout/masthead",
+    "layout/navigation",
+    "layout/footer",
+    "syntax",
+
+    "layout/forms",
+
+    "layout/page",
+    "layout/archive",
+    "layout/sidebar"
+;
+// Keep the upstream academic layout; prevent the fixed footer from covering long pages.
+body { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 0; }
+#main { flex: 1 0 auto; width: 100%; }
+.page__footer { position: relative; bottom: auto; flex-shrink: 0; }
+.masthead, #main, .page__footer { animation: none; }
+
+// Compact academic CV typography and rhythm.
+#main { margin-top: 1.25em; }
+.page__content { line-height: 1.3; }
+.page__content h2 { margin: 0.9em 0 0.32em; padding-bottom: 0.2em; }
+.page__content p { margin: 0 0 0.45em; }
+.page__content ul, .page__content ol { margin: 0.25em 0 0.5em; padding-left: 1.35em; }
+.page__content li { margin: 0.12em 0; padding: 0; }
+.page__content li p { margin: 0; }
+.page__content li ul { margin: 0.1em 0; }
+.page__footer { margin-top: 1.25em; }
